@@ -129,7 +129,23 @@ WHERE user_id = ? AND project_id = ? """
 WHERE skill_id = ? AND project_id = ? """
         self.__executemany(sql, [(skill_id, project_id)])
 
+    def add_photo_column(self):
+        conn = sqlite3.connect(self.database)
+        with conn:
+            columns = [col[1] for col in conn.execute("PRAGMA table_info(projects)")]
+            if 'photo' not in columns:
+                conn.execute("ALTER TABLE projects ADD COLUMN photo TEXT")
+                conn.commit()
+
+    def update_photo(self, user_id, project_name, photo):
+        sql = """UPDATE projects SET photo = ?
+WHERE project_name = ? AND user_id = ?"""
+        self.__executemany(sql, [(photo, project_name, user_id)])
+
 
 if __name__ == '__main__':
     manager = DB_Manager(DATABASE)
     manager.insert_project([(1, "Бот для генерации картинок и видео", "vk.com/superproject", 1)])
+
+    manager.add_photo_column()
+    manager.update_photo(1, "Бот для генерации картинок и видео", "images/project1.jpg")
