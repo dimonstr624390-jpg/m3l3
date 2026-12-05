@@ -1,2 +1,2 @@
-TOKEN = '9019863469:AAFtJTNR18tsi5PN2LA32k5QyfNkV_82rxk'
+TOKEN = 'token_here'
 DATABASE = 'test.db'
